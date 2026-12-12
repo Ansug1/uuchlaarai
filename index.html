@@ -7,6 +7,12 @@
 
 <title>Намайг уучлаарай ❤️</title>
 
+<meta property="og:title" content="Намайг уучлаарай ❤️">
+<meta property="og:description" content="Зөвхөн чамд">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ansug1.github.io/uuchlaarai/">
+<meta property="og:image" content="https://ansug1.github.io/uuchlaarai/preview.jpg">
+
 <style>
 
 * {
@@ -133,7 +139,6 @@ button {
 }
 
 @keyframes heartbeat {
-
     0%, 100% {
         transform: scale(1);
     }
@@ -152,7 +157,6 @@ button {
 }
 
 @keyframes reveal {
-
     0% {
         opacity: 0;
         transform: scale(.2) rotate(-15deg);
@@ -168,11 +172,11 @@ button {
     100% {
         opacity: 1;
         transform: scale(1);
+        filter: blur(0);
     }
 }
 
 @keyframes glow {
-
     from {
         box-shadow: 0 0 20px #ff4081;
     }
@@ -183,7 +187,6 @@ button {
 }
 
 @keyframes textReveal {
-
     from {
         opacity: 0;
         transform: translateY(25px);
@@ -196,7 +199,6 @@ button {
 }
 
 @keyframes float {
-
     0% {
         opacity: 0;
         transform: translateY(0) rotate(0deg);
@@ -213,7 +215,6 @@ button {
 }
 
 @keyframes explode {
-
     from {
         opacity: 1;
         transform: translate(0, 0) scale(.5);
@@ -256,9 +257,9 @@ button {
 
     </div>
 
-    <img id="photo"
-         src="download.jpg"
-         alt="❤️">
+    <!-- Зургийг товч дарах хүртэл ачаалахгүй -->
+
+    <img id="photo" alt="Бид хоёр ❤️">
 
     <div id="loveText">
         Чамдаа хайртай ❤️
@@ -284,7 +285,7 @@ const statusText = document.getElementById("status");
 let count = 0;
 let finished = false;
 
-// Үгүй товч бага багаар алга болох
+// Үгүй товчны animation
 
 no.onclick = () => {
 
@@ -292,20 +293,15 @@ no.onclick = () => {
 
     count++;
 
-    const size = Math.max(0, 1 - count * 0.2);
+    const size = Math.max(.7, 1 - count * .06);
 
     no.style.transform = `scale(${size})`;
-    no.style.opacity = size;
+    no.style.opacity = Math.max(.7, size);
 
     if (count >= 5) {
-
-        no.disabled = true;
-
-        setTimeout(() => {
-
-            no.remove();
-
-        }, 400);
+        no.style.transform = "scale(1)";
+        no.style.opacity = "1";
+        count = 0;
     }
 };
 
@@ -318,17 +314,18 @@ yes.onclick = () => {
     finished = true;
 
     buttons.style.display = "none";
-
     heart.style.display = "none";
 
     title.textContent = "Баярлалаа ❤️";
 
+    // Зөвхөн товч дарсны дараа зураг ачаална
+
+    photo.src = "download.jpg";
     photo.classList.add("show");
 
     explode();
 
     setTimeout(explode, 800);
-
     setTimeout(explode, 1600);
 
     setTimeout(() => {
@@ -336,8 +333,6 @@ yes.onclick = () => {
         loveText.classList.add("show");
 
     }, 2000);
-
-    // Хариултыг зөвшөөрөлтэй илгээх
 
     if (!FORM_URL.includes("YOUR_ID")) {
 
@@ -373,11 +368,8 @@ async function sendAnswer(answer) {
             },
 
             body: JSON.stringify({
-
                 answer: answer,
-
                 date: new Date().toISOString()
-
             })
 
         });
@@ -421,11 +413,15 @@ function floatingHeart() {
     setTimeout(() => h.remove(), 10000);
 }
 
-setInterval(floatingHeart, 200);
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    setInterval(floatingHeart, 200);
+}
 
-// Зүрхнүүд цацрах хөдөлгөөн
+// Зүрхнүүд цацрах animation
 
 function explode() {
+
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     for (let i = 0; i < 100; i++) {
 
